@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Kita Berdua</title>
+  <style>
+    :root {
+      --pink: #ff7eb6;
+      --soft-pink: #ffd6e7;
+      --light-pink: #fff1f7;
+      --white: #ffffff;
+      --text: #5c3a4a;
+      --shadow: 0 10px 25px rgba(255, 126, 182, 0.18);
+      --radius: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff8fb 0%, #ffeaf3 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom: 1px solid rgba(255, 126, 182, 0.15);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    .menu {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      padding: 10px 14px;
+      background: var(--light-pink);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: var(--pink);
+      color: white;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 0 40px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-card,
+    .hero-photo,
+    .card,
+    .note-form,
+    .note-card {
+      background: rgba(255,255,255,0.92);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 126, 182, 0.12);
+    }
+
+    .hero-card {
+      padding: 38px 30px;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft-pink);
+      color: #b64b7d;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: #b64b7d;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.97);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--pink);
+      border: 1px solid rgba(255, 126, 182, 0.3);
+    }
+
+    .hero-photo {
+      padding: 16px;
+      position: relative;
+    }
+
+    .hero-photo .photo-placeholder {
+      min-height: 420px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #ffd6e7, #fff7fb);
+      color: #b64b7d;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 2px dashed rgba(255, 126, 182, 0.3);
+    }
+
+    .floating-love {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: float 4s ease-in-out infinite;
+      opacity: 0.85;
+    }
+
+    .love-1 { top: 30px; right: 30px; }
+    .love-2 { bottom: 80px; right: 48%; animation-delay: 0.8s; }
+    .love-3 { top: 40px; left: -10px; animation-delay: 1.2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    section {
+      padding: 28px 0 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: #b64b7d;
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--pink);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .timeline-item {
+      background: var(--light-pink);
+      padding: 14px 16px;
+      border-radius: 18px;
+    }
+
+    .album-filter {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      border: none;
+      cursor: pointer;
+      background: white;
+      color: var(--pink);
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 126, 182, 0.25);
+      transition: 0.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--pink);
+      color: white;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .album-item {
+      overflow: hidden;
+      border-radius: 22px;
+      background: white;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 126, 182, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .album-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .album-thumb {
+      aspect-ratio: 4/3;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe4ef, #fff8fb);
+      color: #b64b7d;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .album-body {
+      padding: 14px;
+    }
+
+    .album-tag {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--light-pink);
+      color: #b64b7d;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .notes-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .note-form {
+      padding: 22px;
+    }
+
+    .note-form h3,
+    .notes-list h3 {
+      color: var(--pink);
+      margin-bottom: 14px;
+    }
+
+    .input,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 126, 182, 0.25);
+      outline: none;
+      margin-bottom: 12px;
+      background: #fffafd;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .notes-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .note-card {
+      padding: 18px;
+    }
+
+    .note-card small {
+      display: block;
+      margin-bottom: 8px;
+      color: #a46b83;
+    }
+
+    .note-card button {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 999px;
+      background: #ffe1ee;
+      color: #b64b7d;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      text-align: center;
+      color: #9a6f82;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .grid-2,
+      .notes-wrap,
+      .album-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .logo {
+        text-align: center;
+      }
+
+      .menu {
+        justify-content: center;
+      }
+
+      .grid-2,
+      .notes-wrap,
+      .album-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 38px;
+      }
+
+      .hero-card,
+      .card,
+      .note-form,
+      .note-card,
+      .hero-photo {
+        border-radius: 20px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-photo .photo-placeholder {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">💗 Website Kita Berdua</div>
+      <nav class="menu">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#tentang">Tentang Kita</a>
+        <a href="#album">Album Kita</a>
+        <a href="#notes">NotesKita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-wrap">
+        <div class="hero-card">
+          <span class="floating-love love-1">❤</span>
+          <span class="floating-love love-2">💖</span>
+          <div class="badge">✨ Ruang kenangan kita berdua</div>
+          <h1>Tempat spesial untuk menyimpan cerita, album, dan pesan manis kita.</h1>
+          <p>
+            Website ini dibuat untuk menyimpan momen berharga kita berdua. Mulai dari cerita tentang hubungan kita,
+            kumpulan foto dan video, sampai notes kecil yang bisa selalu dibaca kapan saja.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#album">Lihat Album Kita</a>
+            <a class="btn btn-secondary" href="#notes">Tulis Notes</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <span class="floating-love love-3">💕</span>
+          <div class="photo-placeholder">
+            Tempat foto kalian berdua<br />
+            <small style="margin-top:10px; font-weight:normal; display:block;">Ganti dengan foto terbaik kalian</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="container">
+        <div class="section-title">
+          <h2>Tentang Kita</h2>
+          <p>Cerita singkat, perjalanan, dan hal manis tentang hubungan kalian.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cerita Kita</h3>
+            <p>
+              Isi bagian ini dengan cerita pertemuan kalian, tanggal jadian, atau hal-hal kecil yang membuat hubungan
+              kalian terasa spesial. Kamu bisa ubah teks ini sesuai kisah kalian sendiri.
+            </p>
+            <div class="timeline">
+              <div class="timeline-item"><strong>Awal Bertemu</strong><br />Ceritakan kapan dan bagaimana kalian pertama kali bertemu.</div>
+              <div class="timeline-item"><strong>Momen Spesial</strong><br />Tambahkan kenangan yang paling berkesan untuk kalian berdua.</div>
+              <div class="timeline-item"><strong>Harapan Kita</strong><br />Tuliskan impian, target, atau rencana manis kalian ke depan.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Fakta Manis Tentang Kita</h3>
+            <p>Bagian ini bisa dipakai untuk menulis hal-hal lucu dan romantis tentang kalian.</p>
+            <div class="timeline">
+              <div class="timeline-item">💗 Lagu favorit kalian berdua</div>
+              <div class="timeline-item">💗 Tempat favorit untuk jalan bareng</div>
+              <div class="timeline-item">💗 Makanan favorit saat ngedate</div>
+              <div class="timeline-item">💗 Kebiasaan lucu yang cuma kalian berdua tahu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="album">
+      <div class="container">
+        <div class="section-title">
+          <h2>Album Kita</h2>
+          <p>Kumpulan foto dan video kenangan kalian berdua.</p>
+        </div>
+
+        <div class="album-filter">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="foto">Foto</button>
+          <button class="filter-btn" data-filter="video">Video</button>
+        </div>
+
+        <div class="album-grid" id="albumGrid">
+          <div class="album-item" data-type="foto">
+            <div class="album-thumb">Foto Kenangan 1</div>
+            <div class="album-body">
+              <h4>Date Pertama</h4>
+              <p>Tambahkan deskripsi singkat tentang foto ini.</p>
+              <span class="album-tag">Foto</span>
+            </div>
+          </div>
+
+          <div class="album-item" data-type="foto">
+            <div class="album-thumb">Foto Kenangan 2</div>
+            <div class="album-body">
+              <h4>Liburan Bareng</h4>
+              <p>Kenangan indah saat jalan atau liburan bersama.</p>
+              <span class="album-tag">Foto</span>
+            </div>
+          </div>
+
+          <div class="album-item" data-type="video">
+            <div class="album-thumb">Video Kenangan 1</div>
+            <div class="album-body">
+              <h4>Video Lucu Kita</h4>
+              <p>Bagian ini bisa diganti dengan embed video favorit kalian.</p>
+              <span class="album-tag">Video</span>
+            </div>
+          </div>
+
+          <div class="album-item" data-type="foto">
+            <div class="album-thumb">Foto Kenangan 3</div>
+            <div class="album-body">
+              <h4>Selfie Favorit</h4>
+              <p>Simpan momen kecil yang selalu bikin senyum.</p>
+              <span class="album-tag">Foto</span>
+            </div>
+          </div>
+
+          <div class="album-item" data-type="video">
+            <div class="album-thumb">Video Kenangan 2</div>
+            <div class="album-body">
+              <h4>Ucapan Spesial</h4>
+              <p>Cocok untuk menyimpan video ucapan atau dokumentasi singkat.</p>
+              <span class="album-tag">Video</span>
+            </div>
+          </div>
+
+          <div class="album-item" data-type="foto">
+            <div class="album-thumb">Foto Kenangan 4</div>
+            <div class="album-body">
+              <h4>Hari Istimewa</h4>
+              <p>Kenangan ulang tahun, anniversary, atau hari bahagia lainnya.</p>
+              <span class="album-tag">Foto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="container">
+        <div class="section-title">
+          <h2>NotesKita</h2>
+          <p>Tulis pesan manis, pengingat, atau hal kecil untuk pasanganmu.</p>
+        </div>
+
+        <div class="notes-wrap">
+          <form class="note-form" id="noteForm">
+            <h3>Tulis Note Baru</h3>
+            <input type="text" id="noteTitle" class="input" placeholder="Judul note" required />
+            <textarea id="noteMessage" placeholder="Tulis pesan manis di sini..." required></textarea>
+            <button type="submit" class="btn btn-primary">Simpan Note</button>
+          </form>
+
+          <div>
+            <div class="notes-list" id="notesList">
+              <div class="note-card">
+                <small>Contoh note</small>
+                <h4>Semangat ya sayang 💖</h4>
+                <p>Aku bangga sama kamu. Apa pun yang kamu hadapi hari ini, semoga semuanya lancar dan kamu selalu bahagia.</p>
+                <button type="button">Note Tersimpan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Dibuat dengan penuh cinta ❤ untuk website kenangan kita berdua.
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const albumItems = document.querySelectorAll('.album-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.dataset.filter;
+
+        albumItems.forEach(item => {
+          if (filter === 'all' || item.dataset.type === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const noteForm = document.getElementById('noteForm');
+    const notesList = document.getElementById('notesList');
+    const noteTitle = document.getElementById('noteTitle');
+    const noteMessage = document.getElementById('noteMessage');
+
+    let notes = JSON.parse(localStorage.getItem('notesKita')) || [];
+
+    function renderNotes() {
+      notesList.innerHTML = '';
+
+      if (notes.length === 0) {
+        notesList.innerHTML = `
+          <div class="note-card">
+            <small>Belum ada note</small>
+            <h4>Tulis note pertama kalian 💕</h4>
+            <p>Pesan yang kalian simpan akan muncul di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      notes.slice().reverse().forEach((note, index) => {
+        const card = document.createElement('div');
+        card.className = 'note-card';
+        card.innerHTML = `
+          <small>${note.date}</small>
+          <h4>${note.title}</h4>
+          <p>${note.message}</p>
+          <button type="button" data-index="${notes.length - 1 - index}">Hapus Note</button>
+        `;
+        notesList.appendChild(card);
+      });
+
+      document.querySelectorAll('.note-card button[data-index]').forEach(button => {
+        button.addEventListener('click', () => {
+          const noteIndex = Number(button.dataset.index);
+          notes.splice(noteIndex, 1);
+          localStorage.setItem('notesKita', JSON.stringify(notes));
+          renderNotes();
+        });
+      });
+    }
+
+    noteForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const newNote = {
+        title: noteTitle.value.trim(),
+        message: noteMessage.value.trim(),
+        date: new Date().toLocaleDateString('id-ID', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        })
+      };
+
+      if (!newNote.title || !newNote.message) return;
+
+      notes.push(newNote);
+      localStorage.setItem('notesKita', JSON.stringify(notes));
+      renderNotes();
+      noteForm.reset();
+    });
+
+    renderNotes();
+
+    const navLinks = document.querySelectorAll('.menu a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
